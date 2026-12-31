@@ -12,18 +12,18 @@ body:after{background:#07182d;opacity:var(--cool);transition:opacity 2s}
 button,a{font:inherit;color:inherit;background:none;border:none;letter-spacing:inherit;cursor:pointer;text-decoration:none;padding:10px 0;transition:color .3s}
 button:hover,a:hover,button.active,nav a.active{color:var(--gold)}
 header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:absolute;left:0;right:0;z-index:3}
-header{top:0;height:88px;background:linear-gradient(#031216bb,transparent)}
+header{top:0;height:80px;display:grid;grid-template-columns:1fr auto 1fr;background:linear-gradient(#031216bb,transparent)}
 .brand svg{width:49px;color:var(--gold)}
-nav{display:flex;gap:4vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-nav a{position:relative;letter-spacing:.27em;text-indent:.27em}
-nav a.active:after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+nav{display:flex;gap:clamp(14px,3.4vw,60px);white-space:nowrap}
+nav a{display:grid;place-items:center;min-width:44px;min-height:44px;position:relative;letter-spacing:.27em;text-indent:.27em}
+nav a.active:after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
 #light,footer{font-size:14px}
 #light{color:var(--gold)}
-footer{bottom:0;height:74px;background:linear-gradient(transparent,#041313a6);color:#f1d8ac}
+footer{bottom:0;height:64px;background:linear-gradient(transparent,#041313a6);color:#f1d8ac}
 main{display:grid;grid-template-columns:var(--side) 1fr;min-height:max(100svh,650px)}
 .art{position:relative;overflow:hidden}
 #scene,#plate{position:absolute;left:49%;top:50%;width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%);user-select:none}
-#scene{clip-path:inset(6% 0 13%);mask-image:linear-gradient(transparent 6%,black 12% 80%,transparent 87%),linear-gradient(90deg,transparent,black 7% 88%,transparent);mask-composite:intersect;transition:filter 2s;filter:brightness(calc(1 - var(--cool)*.42)) saturate(calc(1 - var(--cool)*.45))}
+#scene{mask-image:linear-gradient(transparent 4%,black 14% 77%,transparent 86%),linear-gradient(90deg,transparent,black 10% 86%,transparent);mask-composite:intersect;transition:filter 2s;filter:brightness(calc(1 - var(--cool)*.42)) saturate(calc(1 - var(--cool)*.45))}
 #frame,#wheel,#shine{position:absolute;inset:0}
 
 #wheel{inset:27.593%;border-radius:50%;cursor:grab;touch-action:none}
@@ -37,21 +37,21 @@ section{animation:fade .65s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 #enter{text-align:center}
 #enter[hidden],#museum[hidden],#digital61[hidden]{display:none}
-.titleBlock{display:flex;align-items:center;justify-content:center;gap:1.3vw;margin:0 auto clamp(12px,4vh,45px)}
+.titleBlock{display:flex;align-items:center;justify-content:center;gap:1.3vw;margin:0 auto clamp(32px,5svh,56px)}
 .titleBlock h1{font-size:0;text-indent:0}
 .titleBlock img{display:block;height:clamp(255px,48svh,34vw);width:auto;filter:drop-shadow(0 4px 10px #0004)}
 .titleBlock h2{writing-mode:vertical-rl;font-size:clamp(16px,1.3vw,24px);text-indent:0;letter-spacing:.46em;margin:0;color:#efd5a7;display:flex;align-items:center;gap:1em}
 .titleBlock h2:before,.titleBlock h2:after{content:"";height:4vh;width:1px;background:#dfb57491}
 @media(max-aspect-ratio:11/10),(max-width:780px){
- #enter{display:grid;grid-template-columns:43% 57%;align-items:center;justify-items:center}
- .titleBlock{grid-row:1;margin:0;gap:2vw}
- .titleBlock img{height:min(32svh,55vw)}
+ #enter{display:flex;flex-direction:column;align-items:center;gap:18px}
+ .titleBlock{margin:0;gap:14px}
+ .titleBlock img{height:min(26svh,190px)}
  .titleBlock h2{font-size:14px;letter-spacing:.24em;gap:6px}
  .titleBlock h2:before,.titleBlock h2:after{height:2vh}
  #enter .next{align-self:center;gap:10px}
  #enter .next:before{width:1.5em}
 }
-h1,h2,h3{font-weight:400;margin:0}
+h1,h2,h3{font-weight:500;margin:0}
 h1{font-size:6.15vw;letter-spacing:.17em;text-indent:.17em;white-space:nowrap;text-shadow:0 4px 20px #0a2325}
 h2{font-size:1.5vw;letter-spacing:.47em;text-indent:.47em;margin:20px 0 4.5vw}
 .next{display:inline-flex;align-items:center;gap:1.2em;color:var(--gold);letter-spacing:.23em}
@@ -80,7 +80,7 @@ p{line-height:2.15;letter-spacing:.08em;color:#efdfc4;font-size:clamp(16px,1.17v
 :root{--size:min(105vw,75svh)}
 main{display:block;min-height:auto}
 header{height:66px;position:relative}
-nav{gap:5vw;font-size:16px}
+nav{gap:1.5vw;font-size:16px}
 .brand svg{width:34px}
 #light{font-size:12px;letter-spacing:0}
 .art{height:calc(var(--size)*.82)}
@@ -107,8 +107,8 @@ body:not(.enter) article{padding-left:2.3vw}
 body{display:flex;flex-direction:column}
 footer{margin-top:auto}
 }
-body,h1,h2,h3,button,a{font-weight:700}
-h1{-webkit-text-stroke:.012em}
+body,button,a,p,small,#credit,footer{font-weight:400}
+
 #surface{width:100%;height:100%}
 #wheel{background:none}
 body:not(.enter) :is(#scene,footer),body:not(.study) #archive,body:not(.folded) #plate,.enter #stack,.gallery.folded #stack{display:none}
@@ -160,13 +160,13 @@ figcaption{text-align:center;font-size:14px;color:var(--gold);margin-top:14px}
  #scene{top:50%}
  #archive{grid-template-columns:1fr;padding:10vw 8vw}
 }
-.controls{display:flex;align-items:center;gap:1.2vw}
+.controls{justify-self:end;display:flex;align-items:center;gap:1.2vw}
 #music{color:var(--gold);display:grid;place-items:center;width:36px;height:44px}
 #music[aria-pressed=true] .mute{display:none}
 #music[aria-pressed=true] svg{animation:breath 3s ease-in-out infinite alternate}
 @keyframes breath{to{transform:scaleY(.68)}}
 @media(max-width:530px){
- nav{left:44%;gap:3.5vw}
+ 
  #music{width:27px}
  #music svg{width:20px}
  .controls{gap:2px}
@@ -265,7 +265,7 @@ dialog p{font-size:16px;line-height:1.9;max-width:none}
 #chooser{width:min(380px,90vw)}
 .notes{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:var(--gold)}
 @media(max-width:600px){
- nav{left:43%;gap:2.5vw;font-size:15px}
+ 
  nav a{letter-spacing:.06em;text-indent:0}
  header{padding:0 2vw}
  #light{font-size:11px;letter-spacing:0}
@@ -310,18 +310,18 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
  #saveArt{padding-left:3vw}
  #inspiration{font-size:13px;margin-bottom:6px}
 }
-@media(max-width:360px){nav{left:40%;font-size:14px;gap:2vw}}
+
 
 
 
 
 
 #introBtn,.pass{color:var(--gold);display:grid;place-items:center;min-width:44px;min-height:44px}
-#introBtn{position:relative}
+#introBtn{display:flex;gap:10px;justify-self:start;padding:0}
 #introBtn svg,.pass svg{transition:filter .35s,transform .35s}
 #introBtn:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 7px #ffd580ab);transform:scale(1.09)}
-#introBtn span,.pass span{position:absolute;color:#ffdfa4;white-space:nowrap;opacity:0;pointer-events:none;font-size:15px;letter-spacing:.14em;transition:opacity .3s,transform .35s;transform:translateY(4px);text-shadow:0 1px 5px #000}
-#introBtn span{left:calc(100% + 14px)}
+.pass span{position:absolute;color:#ffdfa4;white-space:nowrap;opacity:0;pointer-events:none;font-size:15px;letter-spacing:.14em;transition:opacity .3s,transform .35s;transform:translateY(4px);text-shadow:0 1px 5px #000}
+#introBtn span{font-size:15px;white-space:nowrap}
 .pass{position:absolute;top:49%;transform:translateY(-50%);padding:12px;filter:drop-shadow(0 2px 5px #080704)}
 #prevCave{left:2.7%}
 #nextCave{right:2.7%}
@@ -341,7 +341,7 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
 #legend h3{margin-top:4px}
 #list button[aria-current=true]{color:var(--gold);background:linear-gradient(90deg,transparent,#e9bf8014,transparent)}
 @media(max-width:800px){
- #introBtn span{top:100%;left:0;background:#091e1ce6;padding:10px}
+ 
  .pass{padding:5px;background:radial-gradient(ellipse,#100d09a3,transparent 75%)}
  .pass svg{width:33px}
  #prevCave{left:0}
@@ -354,11 +354,77 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
 #chooser{max-height:85svh;overflow:auto}
 #list button{padding:12px 0;line-height:1.75}
 @media(max-height:720px){#list button{font-size:15px;padding:7px 0}}
+
+
+/* 入窟只调整首页比例，保留解纹的分层参照尺寸 */
+.enter{--side:62vw}
+#enter .next{min-height:48px;padding:8px 18px}
+#origin,#match,.modes button:not(.active){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ padding:7px 12px;border:1px solid #e7bf8166;background:#071e2088;
+ font-size:14px;letter-spacing:.08em;min-height:40px
+}
+#origin:hover,#match:hover,.modes button:not(.active):hover{border-color:var(--gold);background:#b1783126}
+#credit{color:#d6dfd4}
+#saveArt{background:#e7bf8110;border:1px solid #e7bf8180;padding:10px 14px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(min-width:781px) and (min-aspect-ratio:11/10){
+ .enter header{background:linear-gradient(#031216e6,#03121680 60%,transparent)}
+ .enter article{padding:96px 4vw 86px}
+ .enter .art{mask-image:linear-gradient(90deg,transparent,black 7% 88%,transparent),linear-gradient(transparent,#000 15% 86%,transparent);mask-composite:intersect}
+}
+@media(max-width:960px){
+ header{padding-inline:2.5vw}
+ nav{gap:1.4vw;font-size:16px}
+ nav a{letter-spacing:.1em;text-indent:.1em}
+ .brand svg{width:32px}
+ #introBtn span{font-size:14px}
+}
+@media(max-aspect-ratio:11/10),(max-width:780px){
+ .enter .art{height:42svh;max-height:91vw;mask-image:linear-gradient(transparent,#000 8% 90%,transparent)}
+ .enter #scene{width:min(107vw,51svh);top:53%}
+ .enter article{padding:6px 0 10px}
+ .enter main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+ .titleBlock h2{white-space:nowrap}
+}
+@media(max-width:640px){
+ header{grid-template-columns:1fr auto;grid-template-rows:48px 44px;height:auto;padding:0 14px 4px}
+ .controls{grid-area:1/2;gap:8px}
+ #light{font-size:14px;min-height:44px}
+ #music{width:44px}
+ #introBtn{gap:8px;min-height:44px}
+ nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:0;text-align:center;border-top:1px solid #e7bf8133}
+ nav a{min-width:0;min-height:44px;letter-spacing:.04em;text-indent:0;font-size:15px;padding:0}
+ nav a.active:after{bottom:3px}
+ .gallery header{background:linear-gradient(#061718f7,#061718b8 90%,transparent)}
+ #camera{top:100px}
+ body.create article{padding-top:104px}
+ #origin,#match{min-height:44px;font-size:13px}
+ #saveArt{padding:10px 8px;min-height:44px}
+ .tools{gap:3vw;flex-wrap:wrap}
+ footer{height:54px;letter-spacing:.06em}
+}
+@media(max-width:640px) and (max-height:720px){
+ .enter .art{height:39svh}
+ .enter #scene{width:min(105vw,47svh)}
+ .titleBlock h2{font-size:13px;letter-spacing:.16em}
+ #enter{gap:8px}
+ footer{height:44px}
+ #gallery #hint{display:none}
+}
+
+@media(max-width:640px) and (max-height:760px){
+ .enter .art{height:clamp(155px,calc(70svh - 238px),39svh)}
+ .enter #scene{width:min(105vw,clamp(200px,calc(85svh - 285px),47svh))}
+ .enter article{padding:2px 0}
+ #enter{gap:6px}
+ footer{height:44px}
+}
 </style>
 <style>body:is(.ages,.motifs) main,#atlas[hidden]{display:none}
 #atlas,#folio{--line:#dec08b50;--soft:#c8d5c7;letter-spacing:.06em;font-size:16px}
 #atlas{width:min(1200px,89vw);margin:auto;padding:116px 0 66px}
-#atlas small,#folio small,.sources,.method{font-size:14px;color:var(--soft);line-height:1.8}
+#atlas small,#folio small,.sources,.method{font-size:14px;color:#d6dfd4;line-height:1.85}
 .ahead,.search,.sync,.actions,.thread,.trails{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
 .ahead{gap:4vw;line-height:2;color:#eadfc5}
 .ahead h2{font-size:clamp(32px,4vw,56px);margin:4px 0;line-height:1.4;letter-spacing:.18em;text-indent:0;color:var(--paper)}
@@ -402,7 +468,7 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
 .lens{overflow:hidden;touch-action:none;cursor:move;user-select:none}
 .sync{justify-content:center;border-block:1px solid var(--line);margin:6px 0 10px}
 .sync input{width:36%}
-@media(max-width:1050px){.results{grid-template-columns:repeat(4,minmax(0,1fr))}nav{gap:2.5vw}}
+@media(max-width:1050px){.results{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){
  #atlas{padding:24px 0 48px;margin:0 auto}
  .results{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -422,15 +488,15 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
  #folio p{font-size:15px}
 }
 @media(max-width:600px){
- nav{left:44%;font-size:clamp(13px,3.7vw,16px);gap:2.2vw}
+ 
  .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
  .tile strong{font-size:16px}
- #atlas small,#folio small,.method{font-size:12px}
+ .tile small,.lines small{letter-spacing:0}
  .lines button{font-size:14px;gap:6px}
  .search input[type=search]{padding:10px 6px}
  .sync{font-size:14px}
 }
-@media(max-width:380px){nav{left:43%;gap:1.5vw;font-size:13px}.controls{gap:0}#light{font-size:10px}.search{font-size:12px}}
+@media(max-width:380px){.search{font-size:12px}}
 .previous{display:block;color:var(--gold);font-size:14px;padding:0 0 12px}
 .locator{position:relative;overflow:hidden;margin-block:14px}
 .locator img{display:block;width:100%}
@@ -515,7 +581,266 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
 .under{margin:4px 0 14px}
 .under small{letter-spacing:0}
 }
-@media(max-width:360px){.words small{font-size:11px!important}.flip{font-size:11px;gap:0}}
+@media(max-width:360px){.words small{letter-spacing:0}.flip{font-size:11px;gap:0}}
+
+
+</style>
+<style>/* 窟内、图志、工坊 */
+body{--rule:#d9bb853f;--rust:#993e2c;--azurite:#20545b;--umber:#855028}
+.study:before{background:radial-gradient(ellipse at 32% 45%,#32494b,transparent 59%),linear-gradient(120deg,#142d31,#102225 68%,#09181c)}
+.study:after{opacity:calc(var(--cool)*.46)}
+.study #tabs button:not(.active),#archive,.meta .switch,#origin,#match,dialog,#viewer,#list button{border-color:var(--rule)}
+:is(.ages,.motifs,.create){
+ --paper:#1c3637;--gold:var(--rust);--rule:#49372042;--muted:#525c53;
+ background:#e9dfca;color:var(--paper)
+}
+.motifs{background:#edf0e5}
+.create{background:#f5ebd9;--gold:#7c4829}
+:is(.ages,.motifs,.create):before{
+ background:radial-gradient(ellipse at 46% 24%,#fffefa75,transparent 75%),repeating-linear-gradient(97deg,#71461804 0 1px,transparent 1px 5px),repeating-linear-gradient(3deg,#876d4105 0 1px,transparent 1px 4px)
+}
+:is(.ages,.motifs,.create):after{background:#394e65;opacity:calc(var(--cool)*.14)}
+:is(.ages,.motifs,.create) header{background:linear-gradient(#fff9ed59,transparent)}
+:is(.ages,.motifs,.create) nav{border-color:var(--rule)}
+:is(.ages,.motifs,.create) :is(#introBtn,#introBtn svg,#music,#light){color:var(--paper)}
+:is(.ages,.motifs,.create) dialog{background:#f7f2e7;color:var(--paper);border-color:var(--rule);box-shadow:0 25px 95px #131a1944}
+:is(.ages,.motifs,.create) :is(p,.close,#list button){color:var(--paper)}
+:is(.ages,.motifs,.create) :is(h4,#list button[aria-current=true]){color:var(--gold)}
+#atlas,#folio{--line:var(--rule);--soft:var(--muted)}
+#atlas :is(.ahead,.trails,.siblings,.flip,.search,.under,.words h2),#folio .plate{color:var(--paper)}
+#atlas .words h2{font-weight:500;letter-spacing:.11em}
+#atlas .words h3{letter-spacing:.16em}
+#atlas :is(.words p,.trails,.search),#folio p{color:#384c46}
+#atlas .words p{margin-block:1.3em}
+#atlas :is(.seal,.doors button,.trails button,.flip button),#folio :is(.actions button,.thread button,.sources a,.sync button,.previous,.seal){color:#365456}
+:is(#atlas,#folio) :is(button:hover,a:hover,button.active,.sources a:hover){color:var(--rust)}
+:is(#atlas,#folio) .seal{color:var(--rust);background:transparent;border-color:#983b2c72}
+:is(#atlas,#folio) .seal:hover{background:#913523;color:#fff9ef}
+.search input[type=search],.twins select{background:#fffcf35e;color:#233e3f;border-color:var(--line);border-radius:0}
+.search input::placeholder{color:#53635d}
+#atlas .filters sup{color:var(--muted)}
+.filters .active:after{height:2px;bottom:-1px;left:15%;width:70%;transform:none}
+.axis:before{background:linear-gradient(90deg,#943923 var(--progress),#63513955 var(--progress))}
+.axis button:before{background:#98886e;width:6px;height:6px}
+.axis input::-webkit-slider-thumb{background:#973722;border:3px double #f2e2bc;box-shadow:0 0 0 1px #7f332b}
+.axis input{accent-color:var(--rust)}
+#atlas .painting .cut,.schematic{outline:1px solid var(--rule);box-shadow:0 0 0 9px #fffcf4,0 13px 28px #45342129}
+#atlas .painting small{margin-top:24px}
+.schematic,.inscription{color:#665533;background:#f4ecdc;box-shadow:inset 0 0 0 10px #f9f5eb,inset 0 0 0 11px var(--rule)}
+#atlas .tile .cut,.tile .inscription{outline-color:var(--rule);box-shadow:0 5px 10px #524b3112}
+#atlas .tile:hover .cut,.tile:hover .inscription{outline-color:var(--rust)}
+.tile strong{font-weight:500;letter-spacing:.08em;font-size:19px}
+.tile small{letter-spacing:.03em}
+#atlas .results{gap:38px 27px}
+#atlas .sectionMark{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:20px;margin:12px 0 -12px}
+.sectionMark h3{font-size:25px;margin:0;font-weight:500}
+.sectionMark b,.serial{font:italic 15px Georgia,serif;color:var(--rust);letter-spacing:.04em}
+.serial{display:block;margin-bottom:5px}
+#atlas .sectionMark small{flex:1}
+#atlas .sectionMark em{font:14px Georgia;white-space:nowrap;color:var(--muted)}
+.imprint{display:inline-block;font-size:14px;vertical-align:middle;letter-spacing:.14em;line-height:1.25;margin-left:12px;padding:6px 4px;color:#fff3dd;background:#983d2c;writing-mode:vertical-rl;border:3px double #f6e9cd;transform:rotate(-2deg)}
+#atlas .postscript{font-size:15px;line-height:1.8;color:#73513a;padding-left:13px;border-left:1px solid #95382670;display:block;margin:14px 0}
+.exhibit{isolation:isolate}
+.under,.search,.modes{font-size:15px}
+#atlas .painting{position:relative}
+#atlas .painting .echo{position:absolute;inset:-6% -4% 0;z-index:-1;opacity:.075;pointer-events:none}
+.echo svg{overflow:visible;box-shadow:none;outline:none;background:none;color:#54391d;transform:rotate(22.5deg) scale(1.04)}
+.chronicle{overflow:clip}
+#atlas .chronicle{padding:25px 0 18px}
+#atlas .words p{min-height:0}
+#atlas .words .siblings button.active{border-bottom:1px solid var(--rust)}
+/* 图版角标和材质 */
+.cut:has([data-paint="1"]){background:#ebdfca}
+.cut:has([data-paint="0"]){background:#cfdfdc}
+.tile .cut:after,.facing .cut:after,.painting .cut:after,.lens:after,#photoLink:after,.locator:after{
+ position:absolute;top:8px;left:8px;content:"重绘";color:#fffcf1;background:var(--rust);pointer-events:none;
+ padding:5px 6px;font:12px/1.2 "Songti SC",SimSun,serif;letter-spacing:.12em;box-shadow:0 1px 5px #16131022
+}
+:is(.tile,.facing) .cut:has([data-paint="0"]):after,.lens:has([data-paint="0"]):after,#photoLink:after,.locator:after{content:"原图";background:var(--azurite)}
+#photoLink,.lens{position:relative}
+#byline:before,#credit:before,.workLabel:before,.modes button:before,#match:before,#origin:before{
+ content:"";display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:7px;background:var(--rust)
+}
+#byline:before,.modes button:nth-child(2):before{background:var(--azurite)}
+.workLabel:before{background:var(--umber)}
+#credit:before,#match:before,#origin:before{background:#d77559}
+:is(#atlas,#folio) .modes button{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--paper);border-color:transparent;gap:2px;min-height:42px;padding:8px 10px}
+:is(#atlas,#folio) .modes .active{background:#fffcf28f;border-color:var(--rule);color:var(--rust)}
+:is(#atlas,#folio) .modes .active:nth-child(2){color:var(--azurite)}
+#folio .lens{border:1px solid var(--line);margin-right:8px}
+.lens:before{content:"";position:absolute;inset:auto 0 0;height:9px;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,#fffcdf 0 1px,transparent 1px 10%),#1b2c2c88}
+.sync output{min-width:4em;font:italic 16px Georgia;color:var(--rust)}
+#folio .twins p{margin-top:8px}
+#folio .samples button{font-size:13px}
+#folio .actions,#folio .thread{border-color:var(--line)}
+#folio .sources a{text-decoration:underline;text-underline-offset:4px}
+#folio .sync button{min-height:44px}
+#folio .sync input{max-width:38%}
+#viewer{--paper:#fff3da;--gold:#efd38e}
+body #viewer[open]{background:#0d2527}
+body #viewer:is([open]) :is(p,button){color:#fff3da}
+#archive #photoLink:after{top:12px}
+
+
+/* 日光下的工坊 */
+.workLabel{font-size:14px;letter-spacing:.28em;color:#754627}
+#inspiration{color:#21443f;min-height:44px}
+#create{--sq:min(60vw,max(340px,calc(100svh - 345px)),760px)}
+#loom{box-shadow:0 0 0 14px #fffdf6,0 0 0 15px #94735138,0 18px 40px #563c2229}
+#saved{color:#3c4941;margin:34px 0 9px}
+#create .bench{margin-top:16px}
+#create .tray{gap:clamp(20px,3.6svh,45px)}
+#create .tray button{border:1px solid #59493448;box-shadow:0 2px 4px #38250e1f}
+#create .tray button[aria-pressed=true]{outline:1px solid #97572e;outline-offset:4px}
+#create .tray button:after{content:attr(data-caption);font-size:12px;position:absolute;top:calc(100% + 6px);white-space:nowrap;color:#514333;letter-spacing:.08em}
+#create .tray button[aria-pressed=true]:after{color:var(--rust)}
+#brushes button{background:#213e3a;border-radius:12%}
+#inks button{box-shadow:inset 0 0 0 3px #fffefa,0 0 0 1px #85502866}
+#saveArt{border:1px solid var(--rule);background:transparent}
+#inscribe,#downloadCard{background:#84452d;color:#fff8e6;padding:12px 20px}
+:is(#inscribe,#downloadCard):hover{background:#62341e}
+#edition[open]{width:min(94vw,900px);max-width:none;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}
+#print{display:block;width:100%;box-shadow:0 6px 30px #3e291c26}
+#edition label{display:block;font-size:15px;margin-top:14px}
+#edition input{font:inherit;display:block;width:100%;border:0;border-bottom:1px solid #69533b70;background:#fffaf0;color:var(--paper);padding:10px;margin-top:6px}
+#edition p{font-size:14px;line-height:1.7}
+#edition input:focus-visible{outline:2px solid #905643}
+.create .tools{gap:clamp(14px,2vw,42px);flex-wrap:wrap}
+@media(min-width:761px) and (max-height:780px){
+ #create .tray button{width:36px}
+ #create .tray{gap:25px}
+ #create .tray button:after{font-size:11px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #create{--sq:min(86vw,max(240px,calc(100svh - 425px)),540px)}
+ #create .bench{gap:36px;margin-top:0}
+ #create .tray{gap:min(6vw,35px)}
+ #create .tray button{width:clamp(36px,10vw,45px)}
+ #create #inks button{width:36px}
+ #saved{margin:29px 0 6px}
+ .workLabel{font-size:12px}
+ .create .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5px;width:min(91vw,410px);margin:auto}
+ .tools button{min-height:44px}
+ #saveArt,#inscribe{grid-column:span 2;padding:9px 6px}
+ #loom{box-shadow:0 0 0 8px #fffcf4,0 0 0 9px #94735140,0 9px 18px #56401222}
+ #edition[open]{display:block}
+ #print{width:min(68%,26svh);margin:0 auto 18px}
+ #edition h3{font-size:22px;margin:5px 0}
+ #edition label{margin-top:8px}
+ #edition p{margin-block:10px}
+}
+@media(max-width:800px){
+ #atlas .chronicle{padding-top:16px}
+ #atlas .postscript{font-size:13px;margin:7px 0 0;line-height:1.5}
+ #atlas .words p{margin:8px 0}
+ #atlas .imprint{font-size:11px;margin-left:6px;padding:3px 2px;vertical-align:middle}
+ #atlas .painting{width:min(63vw,32svh)}
+ #atlas .painting small{margin-top:15px;font-size:12px}
+ #atlas .flip{top:min(calc(63vw + 31px),calc(32svh + 31px))}
+ #atlas .words>small{font-size:12px}
+ #atlas .results{gap:26px 17px}
+ .tile strong{font-size:16px}
+ #atlas .tile small{font-size:12px;letter-spacing:0}
+ #atlas .sectionMark{flex-wrap:wrap;gap:8px 12px;margin-bottom:-5px;padding-top:14px}
+ #atlas .sectionMark small{order:4;flex-basis:100%;font-size:13px}
+ .sectionMark em{margin-left:auto}
+ .sectionMark h3{font-size:21px}
+ #atlas .modes small{font-size:13px}
+ .under small{font-size:12px!important}
+ #folio .sync{gap:4px 14px}
+ #folio .sync input{width:60%;max-width:60%}
+ #folio .lines small{font-size:12px}
+ .painting .echo{inset:0}
+ #atlas .words h3{letter-spacing:.06em}
+}
+@media(max-width:370px){
+ #atlas .words h2{font-size:24px}
+ #atlas .words h3{font-size:16px}
+ #atlas .words>small{font-size:11px}
+ #atlas .flip{font-size:11px;gap:0}
+ .tile strong{font-size:15px}
+}
+@keyframes exhibitIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revealPaper{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .ages .words,.motifs .ahead,.create .bench{animation:exhibitIn .62s cubic-bezier(.17,.7,.22,1) both}
+ .ages .words{animation-delay:.1s}
+ .ages #atlas,.motifs #atlas,.create main,.study article,#folio[open] .entry{animation:revealPaper .38s ease-out}
+ body:after,#scene,#space{transition-duration:1.9s;transition-timing-function:cubic-bezier(.37,.02,.26,1)}
+ .study #stack:not(.expanded) button .layer{transition-duration:.43s;transition-timing-function:cubic-bezier(.23,.76,.24,1)}
+ .study #stack.expanded button .layer{transition-duration:.85s;transition-timing-function:cubic-bezier(.17,.67,.16,1)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .tray button:hover,.tile:hover,.next:hover:after{transform:none}
+}
+
+
+#atlas small,#folio small,#atlas .method,#folio .sources{color:#405450}
+.cut.waiting:before{content:"图版载入中";position:absolute;inset:0;display:grid;place-items:center;color:#524536;font-size:13px}
+#atlas .trails{color:#42554e}
+#atlas .trails button{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+#atlas .trails button:hover{text-decoration-color:currentColor}
+#atlas .painting:has(>svg) small:before{content:"";display:inline-block;width:10px;height:10px;border:1px solid #45524d;margin-right:7px}
+#folio .locator:after{top:auto;bottom:6px}
+#folio .facing .plate{color:var(--azurite)}
+#folio .facing>div{color:var(--rust)}
+#folio .samples .cut{outline:1px solid var(--line);outline-offset:2px}
+#folio .sources{margin-top:7px}
+#folio .thread button{border-bottom:1px solid var(--line)}
+#folio .sync{margin-block:8px;padding-block:5px}
+body:is(.ages,.motifs,.create) header nav a.active:after{background:var(--rust)}
+body:is(.ages,.motifs,.create):after{opacity:calc(var(--cool)*.085)}
+@media(max-width:600px){
+ #atlas .under small{max-width:54%;font-size:11px!important}
+ #atlas .modes small{width:100%;text-indent:-1em;padding-left:1em}
+ #atlas .sectionMark small{font-size:14px}
+ #atlas .chronicle{padding-top:12px}
+ #atlas .words .siblings button{min-height:42px}
+ #atlas .modes button,#folio .modes button{min-height:44px}
+ .create .tools{gap:0 6px}
+ #create .tray button:before{content:"";position:absolute;inset:-4px}
+}
+
+
+/* 标题保留宋体，控件采用有中粗字重的系统黑体。 */
+:root{
+ --display-face:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif;
+ --control-face:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif
+}
+h2,h3,h4,#atlas .words h2,.sectionMark h3,.tile strong,#legend h3{
+ font-family:var(--display-face);font-weight:700
+}
+nav a,.next,#introBtn span,#light,footer button,.switch,#tabs button,#stack .label,
+#read,#backTop,#collapse,#match,#origin,#list button,.links a,.tools button,
+#atlas button:not(.tile),#folio button,#folio select,.search label,.workLabel,
+#edition label,#downloadCard,#create .tray button:after,#camera #reset{
+ font-family:var(--control-face);font-weight:600
+}
+nav a.active,#tabs button.active,#list button[aria-current=true],
+#atlas .active,#folio .active,#inscribe,#downloadCard{font-weight:700}
+#atlas .tile small,.imprint,.filters sup,#folio small,#atlas small{font-weight:400}
+#atlas .words h2{letter-spacing:.08em}
+#atlas .words h3{letter-spacing:.1em}
+#atlas .words .imprint{font-family:var(--display-face);font-weight:500}
+#atlas .tile strong{display:block;line-height:1.45}
+#atlas .filters button,#atlas .axis button,.tools button,#tabs button{white-space:nowrap}
+#tabs{flex-wrap:wrap;row-gap:0}
+@media(max-width:640px){
+ nav a{font-size:15px;letter-spacing:.04em}
+ #atlas .words h3{letter-spacing:.04em}
+ #atlas .filters button{font-size:14px;letter-spacing:0}
+ #atlas .axis button{font-size:13px;letter-spacing:0}
+ #list button,#tabs button{font-size:15px}
+ #inspiration{font-size:14px;letter-spacing:.05em}
+ .tools button{font-size:14px}
+}
+@media(max-width:375px){
+ #atlas .filters button{font-size:13px}
+ #tabs{gap:8px;letter-spacing:0}
+ #tabs button{font-size:14px}
+ #legend h3{font-size:18px}
+}
 </style>
 <header>
  <button class="brand" id="introBtn" aria-label="何为藻井" aria-haspopup="dialog"><svg viewBox="0 0 60 46" fill="none" stroke="currentColor" stroke-width="1.6"><path id="leaf" d="M30 37Q13 22 30 3Q47 22 30 37Z"/><use href="#leaf" transform="rotate(36 30 37)"/><use href="#leaf" transform="rotate(-36 30 37)"/><use href="#leaf" transform="rotate(70 30 37) scale(.88) translate(4 5)"/><use href="#leaf" transform="rotate(-70 30 37) scale(.88) translate(4 5)"/><path d="M16 41H44"/></svg><span>何为藻井</span></button>
@@ -552,6 +877,7 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
    <a href="#archive" id="read">洞窟故事 <span>↓</span></a>
   </section>
   <section id="create" hidden>
+   <div class="workLabel">造境工坊　／　个人创作</div>
    <button id="inspiration" class="switch"></button>
    <div class="bench">
     <div id="brushes" class="tray" aria-label="纹样"></div>
@@ -559,7 +885,7 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
     <div id="inks" class="tray" aria-label="矿物色"></div>
    </div>
    <div id="saved" role="status"></div>
-   <div class="tools"><button id="undo">↶ 撤销</button><button id="blank">清空</button><button id="luck">随缘</button><button id="rotate">旋转</button><button id="saveArt">保存作品 ↓</button></div>
+   <div class="tools"><button id="undo">↶ 撤销</button><button id="blank">清空</button><button id="luck">随缘</button><button id="rotate">旋转</button><button id="saveArt">保存原画 ↓</button><button id="inscribe" aria-haspopup="dialog">题名落款</button></div>
   </section>
  </article>
 </main>
@@ -581,6 +907,15 @@ body.create article{display:grid;place-items:center;padding:78px 0 18px;min-heig
  <div class="notes"><a href="#create">以此窟为灵感造境 →</a><a href="#study" id="backTop">返回解纹 ↑</a></div>
  <small style="grid-column:1/-1;line-height:2">图版说明　／　窟顶图版来自敦煌研究院。观井与解纹使用依据原窟构图的 AI 辅助重绘，色彩、人物姿态、纹样数目和四披为艺术演绎。解说描述原窟，细节请以研究院图版为准。</small>
 </div>
+<dialog id="edition" aria-labelledby="editionTitle">
+ <button class="close" aria-label="关闭">×</button>
+ <canvas id="print" width="2000" height="2480" aria-label="作品收藏卡预览"></canvas>
+ <div><small>造境工坊　／　个人创作</small><h3 id="editionTitle">为画稿题名</h3>
+ <label>作品名<input maxlength="18" id="workTitle" placeholder="未题名"></label>
+ <label>落款<input maxlength="14" id="signature" placeholder="佚名"></label>
+ <p>收藏卡会注明灵感来源与创作日期。题名和落款仅保留在当前页面。</p>
+ <button id="downloadCard">保存收藏卡 ↓</button></div>
+</dialog>
 <dialog id="chooser"><button class="close" aria-label="关闭">×</button><small>莫高窟　／　选择洞窟</small><div id="list"></div></dialog>
 <dialog id="intro">
  <button class="close" aria-label="关闭">×</button>
@@ -672,6 +1007,19 @@ let page, pair=[407,329],zoom=1,point=[0,0],initialized=false;
 const trail=[];
 const btn=(action,key,label,cls='')=>`<button class="${cls}" data-${action}="${key}">${label}</button>`;
 const eras=[...new Set(records.map(c=>c.era))];
+const captions={
+ 北周:'从斗四看起，方框怎样围住一朵圆花？',
+ 隋代:'同一朵莲花，四角留给童子，花心也能藏下三兔。',
+ 隋末唐初:'从平展的瓣尖，追到花外的披帛。',
+ 初唐:'并看三窟，找一找卷瓣、桃形瓣与忍冬的区别。',
+ 盛唐:'花可以占据井心，也可以退到边框，排成一列。',
+ 中唐:'茶花、狮子和三兔，各自怎样安放在方井里？',
+ 晚唐:'循着茶花，回看中唐第201窟的环枝。',
+ 五代:'从盘龙到四角，目光要越过几重纹带？',
+ 宋代:'同是团龙，试把莲瓣与五代第61窟对读。',
+ 西夏:'看浮塑怎样让花与凤从平面上隆起。'
+};
+const themes={花叶:'看花瓣的转折，也看枝叶之间留出的空处。',禽兽:'追着耳、爪与尾羽，辨认圆心里的方向。',人物:'同是飞天，有的绕花，有的远在垂幔之外。',边饰:'顺着一条边走，到转角时再看纹样怎样接续。',构造:'从明暗辨认起伏，回到图版核对细节。'};
 let chosen=get(314),original=false,pairOriginal=false;
 const cut=(c,box,paint)=>`<span class="cut"><img alt="第${c.num}窟 · ${paint?'艺术重绘':'原图'}" data-box="${box}" data-pic="${c.num}" data-paint="${+paint}"></span>`;
 const pic=(c,box=c.box,raw=original)=>cut(c,raw?box:(details.find(d=>d.box===box)?.paint||[50,50,100]),!raw);
@@ -686,7 +1034,7 @@ function drawing(c){
 function timeView(){
  const slot=root.querySelector('.chronicle');if(!slot)return;
  slot.innerHTML=`<div class="exhibit"></div><div class="axis"><input aria-label="沿年代滑动" type="range" min="0" max="${eras.length-1}" step="1"><div>${eras.map((e,i)=>btn('era',i,e)).join('')}</div></div>
- <div class="under"><small>滑动换窟 · 拖动金标选时代</small>${btn('catalog','','浏览全部 '+records.length+' 窟 ↓')}</div>`;
+ <div class="under"><small>滑动换窟 · 拖动时间轴选时代</small>${btn('catalog','','浏览全部 '+records.length+' 窟 ↓')}</div>`;
  const axis=slot.querySelector('input');
  axis.oninput=()=>selectEra(+axis.value);
  const stage=slot.querySelector('.exhibit');
@@ -708,10 +1056,10 @@ function renderTime(){
  axis.value=n;axis.setAttribute('aria-valuetext',c.era);axis.parentNode.style.setProperty('--progress',n/(eras.length-1)*100+'%');
  root.querySelectorAll('[data-era]').forEach((b,i)=>b.classList.toggle('active',i===n));
  stage.innerHTML=`<div class="words"><small>历代藻井　／　莫高窟第 ${c.num} 窟</small>
- <h2>${c.era}</h2><h3>${c.name}</h3><p>${c.copy}</p>
+ <h2>${c.era}<span class="imprint">卷${'一二三四五六七八九十'[n]}</span></h2><h3>${c.name}</h3><span class="postscript">${captions[c.era]}</span><p>${c.copy}</p>
  <div class="doors">${c.box?btn('jump',c.index+',gallery,0','入窟仰观　→','seal')+btn('jump',c.index+',study,0','解纹'):''}${btn('record',c.num,c.box?'原图对照':'阅读著录 ↗')}</div>
  <div class="siblings">${set.length>1?'同代　'+set.map(v=>btn('spot',v.num,v.num+'窟',c===v?'active':'')).join(''):''}</div></div>
- <div class="painting">${c.box?pic(c,c.box,false):drawing(c)}<small>${c.box?'据原窟艺术重绘':'主题示意 · 仅有文字著录'}</small></div>
+ <div class="painting">${c.box?'<div class="echo" aria-hidden="true">'+drawing(c)+'</div>'+pic(c,c.box,false):drawing(c)}<small>${c.box?'AI 辅助重绘 · 据原窟图版':'构图示意 · 仅有文字著录'}</small></div>
  <div class="flip">${btn('step',-1,'←')}${String(records.indexOf(c)+1).padStart(2,'0')} / ${records.length}${btn('step',1,'→')}</div>`;
  hydrate(stage);
 }
@@ -723,7 +1071,10 @@ function hydrate(el){
  el.querySelectorAll('img[data-pic]').forEach(img=>{
  const c=get(img.dataset.pic),[x,y,w]=img.dataset.box.split(',').map(Number);
  img.style.cssText=`width:${10000/w}%;left:50%;top:50%;transform:translate(-${x}%,-${y}%)`;
- img.src=+img.dataset.paint?(caves[c.index]?.render||c.photo):c.photo;
+ const src=+img.dataset.paint?caves[c.index]?.render:c.photo;
+ img.hidden=!src;
+ img.parentElement.classList.toggle('waiting',!src);
+ if(src)img.src=src;
  });
 }
 function open(id){
@@ -758,7 +1109,12 @@ function results(){
  });
  root.querySelector('[role=status]').textContent=rows.length+(ages?' 窟':' 处');
  const grid=root.querySelector('.results');
- grid.innerHTML=rows.map(a=>ages?btn('record',a.num,`${a.box?pic(a):'<span class="inscription"><b>'+a.num+'</b>文献著录</span>'}<small>${a.era} · 第${a.num}窟 ${a.index>=0?' / 可解纹':''}</small><strong>${a.name}</strong>`,'tile'):btn('detail',a.i,pic(a.c,a.box)+`<small>${a.c.era} · 第${a.c.num}窟</small><strong>${a.name}</strong>`,'tile')).join('')||'<p>没有符合条件的记录。试试更换分类或重置。</p>';
+ const tile=a=>ages?btn('record',a.num,`${a.box?pic(a):'<span class="inscription"><b>'+a.num+'</b>文献著录</span>'}<small>${a.era} · 第${a.num}窟 ${a.index>=0?' / 可解纹':''}</small><strong>${a.name}</strong>`,'tile'):btn('detail',a.i,pic(a.c,a.box)+`<span class="serial">Nº ${String(a.i+1).padStart(2,'0')}</span><small>${a.c.era} · 第${a.c.num}窟</small><strong>${a.name}</strong>`,'tile');
+ grid.innerHTML=choices.slice(1).map((key,i)=>{
+  const section=rows.filter(a=>match(a,key));
+  if(!section.length)return '';
+  return `<div class="sectionMark"><b>${String(i+1).padStart(2,'0')}</b><h3>${key}</h3><small>${(ages?captions:themes)[key]}</small><em>${section.length} ${ages?'窟':'处'}</em></div>`+section.map(tile).join('');
+ }).join('')||'<p>没有符合条件的记录。试试更换分类或重置。</p>';
  hydrate(grid);
 }
 function show(html){
@@ -791,10 +1147,12 @@ function compare(){
  show(`<small>双窟对读　／　同步取景</small><h3>方井之间</h3><div class="modes">${btn('swap',0,'艺术重绘',!pairOriginal?'active':'')}${btn('swap',1,'原窟图版',pairOriginal?'active':'')}</div>
  <div class="twins">${pair.map((n,i)=>{const c=get(n);return `<div><select aria-label="${i?'右':'左'}侧洞窟" data-side="${i}">${photos.map(v=>`<option value="${v.num}" ${v===c?'selected':''}>${v.era} · 第${v.num}窟</option>`).join('')}</select><div class="lens">${pic(c,c.box,pairOriginal)}</div>${btn('record',n,c.name+' ↗')}</div>`}).join('')}</div>
  <div class="sync">${btn('aim',0,'全貌')}${btn('aim',1,'井心')}${btn('aim',2,'上缘')}<input aria-label="同步缩放" type="range" min="1" max="5" step=".05" value="${zoom}"></div>
- <small>拖动任一图同步移动 · 以井框为参照，比例不代表实物尺寸</small>
+ <small>放大后拖动任一图同步移动 · 每格为画面宽度的十分之一，不代表实物尺寸</small>
  <div class="twins">${pair.map(n=>'<p>'+get(n).copy+'</p>').join('')}</div>`);
  const slider=dialog.querySelector('input');
+ const scale=document.createElement('output');slider.after(scale);
  function draw(){
+ scale.textContent=zoom.toFixed(2)+'×';
  const shift=50*(1-1/zoom);point=point.map(x=>Math.max(-shift,Math.min(shift,x)));
  dialog.querySelectorAll('.lens .cut').forEach(el=>el.style.transform=`scale(${zoom}) translate(${point[0]}%,${point[1]}%)`);
  }
@@ -892,7 +1250,8 @@ readings.push([
  ['两排方格，一串圆珠','沿着一边数过去，青、绿、赭、黄几种颜色交替出现。内排小格里点着浅色圆心，外排的格子更宽。再往外，圆点从格子中独立出来，在深蓝色的窄带里连成一串。'],
  ['沿着白色的风数飞天','越过红地上青绿相间的垂角，便是一道浅色长带。原窟有十六身飞天围绕藻井。重绘将散花、托莲与吹笛的姿态分列四边。沿着一条飘带找下一身飞天，看看她们如何飞过方井的转角。']
 ]);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motionPreference.matches;
 const stack=$('stack');
 let pose={},goal={},grip=null,frame=0;
 function reset(enter=false){
@@ -900,9 +1259,12 @@ function reset(enter=false){
  pose=enter&&!reduced?{x:0,y:-.38,a:-49,b:0,z:1.18}:{...goal};
  grip=null;
 }
-function tick(){
+let lastView=0;
+function tick(now=performance.now()){
  if(!document.body.classList.contains('gallery'))return;
- for(const k in goal)pose[k]+=(goal[k]-pose[k])*(reduced?1:grip?.22:.056);
+ const elapsed=Math.min(48,Math.max(0,now-lastView));lastView=now;
+ const amount=reduced?1:1-Math.exp(-elapsed/(grip?54:215));
+ for(const k in goal)pose[k]+=(goal[k]-pose[k])*amount;
  const {x,y,a,b,z}=pose;
  $('rig').style.transform='translate(-50%,-50%) translate('+x*100+'%,'+y*100+'%) rotateX('+a+'deg) rotateY('+b+'deg) scale3d('+z+','+z+','+z+')';
  frame=requestAnimationFrame(tick);
@@ -916,8 +1278,10 @@ function pan(dx,dy){
 }
 room.onpointerdown=e=>{room.setPointerCapture(e.pointerId);grip=e};
 room.onpointermove=e=>{
- $('lamp').style.setProperty('--px',100*e.clientX/innerWidth+'%');
- $('lamp').style.setProperty('--py',100*e.clientY/innerHeight+'%');
+ if(!reduced){
+  $('lamp').style.setProperty('--px',100*e.clientX/innerWidth+'%');
+  $('lamp').style.setProperty('--py',100*e.clientY/innerHeight+'%');
+ }
  if(grip){const s=$('rig').offsetWidth;pan((e.clientX-grip.clientX)/s,(e.clientY-grip.clientY)/s);grip=e}
 };
 room.onlostpointercapture=()=>grip=null;
@@ -1301,7 +1665,8 @@ function studio(){
   };
   b.onlostpointercapture=()=>{ghost=null;drawStudio()};
   sw.onclick=()=>{s.ink=i;if(s.brush===4)s.brush=0;studio()};
-  $('brushes').append(b);$('inks').append(sw);
+ b.dataset.caption=brushes[i];sw.dataset.caption=inkNames[i];
+ $('brushes').append(b);$('inks').append(sw);
  }
  ghost=pen=null;paintGround();dirty=true;controls();drawStudio();
 }
@@ -1347,8 +1712,44 @@ $('luck').onclick=()=>{remember();state().marks=seedArt(true);studio()};
 $('rotate').onclick=()=>{state().moving=!state().moving;controls();cancelAnimationFrame(spin);spin=requestAnimationFrame(playStudio)};
 $('saveArt').onclick=()=>{
  if(!caves[cave].panel)return;
+ ghost=null;drawStudio();
  const file=document.createElement('a');file.download='光阴入窟-造境-'+caves[cave].num+'.png';
  file.href=$('loom').toDataURL('image/png');file.click();$('saved').textContent='已生成 1800 × 1800 PNG';
+};
+// 题签单独绘制，原画始终保留方形与原始分辨率。
+const edition=$('edition'),sheet=$('print');
+function typeset(){
+ const g=sheet.getContext('2d'),c=caves[cave],s=state(),heart=caves[s.heart];
+ const title=$('workTitle').value.trim()||'未题名',artist=$('signature').value.trim()||'佚名';
+ const date=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+ g.fillStyle='#f6efdf';g.fillRect(0,0,2000,2480);
+ function line(text,x,y,size,color='#213f3b',align='left',max=1780){
+  g.font=size+'px "Songti SC",SimSun,serif';g.fillStyle=color;g.textAlign=align;g.fillText(text,x,y,max);
+ }
+ line('光 阴 入 窟     /     造 境 工 坊',100,114,40);
+ g.fillStyle='#8d4c2f';g.fillRect(1600,54,300,83);
+ line('个 人 创 作',1750,112,42,'#fff7df','center');
+ g.drawImage(loom,100,180,1800,1800);
+ line(title,100,2140,90);
+ line(artist,100,2260,55,'#805139','left',1080);
+ line(date,1900,2260,43,'#51554d','right');
+ g.fillStyle='#bfb49d';g.fillRect(100,2320,1800,2);
+ line('灵感取自莫高窟第'+c.num+'窟 · '+c.name+(heart!==c?'　／　井心取自第'+heart.num+'窟':'')+'　｜　基于艺术重绘',100,2403,41);
+}
+function updateInscription(){
+ const s=state();s.title=$('workTitle').value;s.artist=$('signature').value;typeset();
+}
+$('inscribe').onclick=()=>{
+ if(!caves[cave].render)return;
+ const s=state();s.moving=false;cancelAnimationFrame(spin);ghost=null;controls();drawStudio();
+ $('workTitle').value=s.title||'';$('signature').value=s.artist||'';
+ typeset();edition.showModal();edition.scrollTop=0;
+};
+$('workTitle').oninput=$('signature').oninput=updateInscription;
+edition.querySelector('.close').onclick=()=>edition.close();
+$('downloadCard').onclick=()=>{
+ typeset();const link=document.createElement('a');link.download='光阴入窟-收藏卡-'+caves[cave].num+'.png';
+ link.href=sheet.toDataURL('image/png');link.click();edition.close();$('saved').textContent='已生成 2000 × 2480 收藏卡';
 };
 $('introBtn').onclick=()=>$('intro').showModal();
 $('intro').querySelector('.close').onclick=$('intro').querySelector('.next').onclick=()=>$('intro').close();
@@ -1359,7 +1760,10 @@ function route(){
  if($('folio').open)$('folio').close();
  document.body.className=id;
  for(const key of ['enter','study','gallery','create'])$(key).hidden=key!==id;
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+ document.querySelectorAll('nav a').forEach(a=>{
+  const current=a.hash==='#'+id;a.classList.toggle('active',current);
+  if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
  cancelAnimationFrame(frame);
  cancelAnimationFrame(spin);
  if(browsing){atlas.open(id);return}
@@ -1390,7 +1794,15 @@ $('light').onclick=()=>{mode=(mode+1)%3;light()};
 light();setInterval(light,60000);
 function pause(){ $('pause').textContent=paused?'▷　继续旋转':'Ⅱ　暂停旋转' }
 $('pause').onclick=()=>{paused=!paused;speed=0;pause()};pause();
+motionPreference.onchange=e=>{
+ reduced=e.matches;
+ if(reduced){
+  paused=true;speed=0;tx=ty=x=y=0;pause();cancelAnimationFrame(spin);
+  studioState.forEach(s=>s.moving=false);if(document.body.classList.contains('create'))controls();
+ }
+};
 document.addEventListener('pointermove',e=>{
+ if(reduced)return;
  tx=(e.clientX/innerWidth-.5)*38;ty=(e.clientY/innerHeight-.5)*25;
 });
 function polar(e){
@@ -1403,7 +1815,7 @@ wheel.onpointerdown=e=>{
 wheel.onpointermove=e=>{
  if(!drag)return;
  const a=polar(e),delta=(a-drag.a+540)%360-180;
- angle+=delta;speed=Math.max(-180,Math.min(180,delta*1000/Math.max(12,e.timeStamp-drag.time)));
+ angle+=delta;speed=reduced||paused?0:speed*.52+.48*clamp(delta*1000/Math.max(12,e.timeStamp-drag.time),-150,150);
  drag={a,time:e.timeStamp};
 };
 wheel.onlostpointercapture=e=>{if(drag&&e.timeStamp-drag.time>90)speed=0;drag=null};
@@ -1449,7 +1861,7 @@ let drawn=0;
 function animate(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(document.body.classList.contains('enter')){
- if(!paused){t+=dt;if(!drag){angle+=dt*(2+speed);speed*=Math.exp(-2.3*dt)}}
+ if(!paused){t+=dt;if(!drag){angle+=dt*(2+speed);speed*=Math.exp(-2.85*dt)}}
  x+=(tx-x)*dt*3;y+=(ty-y)*dt*3;
  if(now-drawn>=30){paint();drawn=now}
  wheel.setAttribute('aria-valuenow',Math.round((angle%360+360)%360));
